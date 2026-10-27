@@ -1,0 +1,6 @@
+name: DynamicRent Live
+values:
+  - key: host
+    value: ''
+  - key: "baseUrl\t\n"
+    value: ''
