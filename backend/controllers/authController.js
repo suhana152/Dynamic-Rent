@@ -28,6 +28,13 @@ exports.register = async (req, res) => {
         .json({ message: "Name, email and password are required" });
     }
 
+    const emailRegex = /^\S+@\S+\.\S+$/;
+    if (!emailRegex.test(String(email).trim())) {
+      return res
+        .status(400)
+        .json({ message: "Please enter a valid email address" });
+    }
+
     if (password.length < 6) {
       return res
         .status(400)

@@ -34,8 +34,8 @@ app.get("/", (req, res) => {
     ],
   });
 });
-// Test route
-app.get("/api/health", (req, res) => {
+// Health check routes (supports both /health and /api/health)
+app.get(["/health", "/api/health"], (req, res) => {
   res.json({ status: "ok", message: "DynamicRent server is running" });
 });
 

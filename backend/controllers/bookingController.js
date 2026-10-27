@@ -1,3 +1,4 @@
+const mongoose = require("mongoose");
 const Booking = require("../models/Booking");
 const Listing = require("../models/Listing");
 const Coupon = require("../models/Coupon");
@@ -27,7 +28,10 @@ exports.createBooking = async (req, res) => {
         .json({ message: "listingId, startDate and endDate are required" });
     }
 
-    const listing = await Listing.findById(listingId);
+    const isObjectId = mongoose.Types.ObjectId.isValid(listingId);
+    const listing = await (isObjectId
+      ? Listing.findById(listingId)
+      : Listing.findOne({ legacyId: listingId }));
     if (!listing) {
       return res.status(404).json({ message: "Listing not found" });
     }
