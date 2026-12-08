@@ -1,0 +1,230 @@
+/* Additive styles for Admin Dashboard, React form errors, dropdown stacking, and dark-mode contrast */
+.field .error-msg.is-shown {
+  display: block;
+}
+
+.btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-link,
+.nav-actions .btn,
+.nav-actions .btn-ghost {
+  white-space: nowrap;
+}
+
+.nav-links {
+  gap: clamp(1rem, 1.8vw, 2.25rem);
+}
+
+/* Prevent hero category custom dropdown trigger from showing default browser button chrome */
+.search-field .dropdown-trigger {
+  background: transparent;
+  border: none;
+  padding: 0.15rem 0;
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: none;
+}
+.search-field .dropdown-trigger:focus-visible {
+  box-shadow: none;
+}
+
+/* Keep currency pill wide enough so "USD" never truncates */
+.select-wrap.currency-wrap .dropdown-trigger {
+  width: auto;
+  min-width: 78px;
+  padding: 0 0.75rem;
+}
+
+/* Ensure Browse toolbar dropdowns always render above rental cards */
+.toolbar {
+  position: relative;
+  z-index: 40;
+}
+
+/* Keep 7-step formula flow aligned cleanly on desktop */
+@media (min-width: 1081px) {
+  .formula-flow {
+    gap: 6px;
+  }
+  .formula-step {
+    min-width: 112px;
+    padding: 0.85rem 1rem;
+  }
+}
+
+/* Prevent back-to-top floating button from overlapping footer bottom text */
+@media (max-width: 1400px) {
+  .site-footer {
+    padding-bottom: 5rem;
+  }
+}
+
+/* Keep Login/Signup photo visible across split-pane (~800px) and mobile viewports */
+@media (max-width: 1080px) {
+  .auth-wrap {
+    grid-template-columns: 1fr 1fr;
+  }
+  .auth-visual {
+    display: flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .auth-wrap {
+    grid-template-columns: 1fr;
+  }
+  .auth-visual {
+    display: flex;
+    min-height: 220px;
+    padding: var(--sp-lg);
+  }
+}
+
+/* Prevent mobile header overflow on narrow viewports (390px) */
+@media (max-width: 560px) {
+  .nav-auth-desktop {
+    display: none !important;
+  }
+  .brand {
+    font-size: 1.35rem;
+  }
+  .nav-actions {
+    gap: 8px;
+  }
+}
+
+.toast {
+  justify-content: space-between;
+}
+
+.toast-close {
+  background: transparent;
+  border: none;
+  color: inherit;
+  opacity: 0.7;
+  padding: 2px 4px;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.toast-close:hover {
+  opacity: 1;
+}
+
+.badge-admin {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border-soft);
+  color: var(--accent-primary-dark);
+  background: var(--bg-raised);
+  white-space: nowrap;
+}
+.badge-admin.active,
+.badge-admin:hover {
+  background: var(--c-sage);
+  color: #fff;
+  border-color: var(--c-sage);
+}
+
+.admin-table-wrap {
+  background: var(--bg-raised);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+  overflow-x: auto;
+}
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--fs-sm);
+}
+.admin-table th {
+  padding: 0.9rem 1rem;
+  font-size: var(--fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-soft);
+}
+.admin-table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--border-softer);
+  vertical-align: middle;
+}
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-md);
+  margin-bottom: var(--sp-lg);
+}
+@media (max-width: 860px) {
+  .admin-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .admin-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-coupon-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: var(--sp-lg);
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .admin-coupon-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dark mode contrast fixes for surfaces that used --c-ivory in CE1 */
+[data-theme="dark"] .search-field:hover,
+[data-theme="dark"] .search-field:focus-within,
+[data-theme="dark"] .search-box,
+[data-theme="dark"] .tag,
+[data-theme="dark"] .pill-toggle,
+[data-theme="dark"] .empty-state .icon-wrap,
+[data-theme="dark"] .contact-info-item .icon-wrap,
+[data-theme="dark"] .loyalty-track,
+[data-theme="dark"] .sim-bar-track,
+[data-theme="dark"] .account-dropdown a:hover,
+[data-theme="dark"] .account-dropdown button:hover,
+[data-theme="dark"] .dropdown-option:hover,
+[data-theme="dark"] .dropdown-option.is-active {
+  background: var(--bg-card);
+}
+
+[data-theme="dark"] .search-box input {
+  color: var(--text-primary);
+}
+[data-theme="dark"] .faq-item .plus::before,
+[data-theme="dark"] .faq-item .plus::after {
+  background: var(--text-primary);
+}
+[data-theme="dark"] .pc-day {
+  background: var(--bg-card);
+}
+[data-theme="dark"] .pc-day.tier-low .pc-price {
+  color: var(--c-sage-light);
+}
+[data-theme="dark"] .pc-day.tier-medium .pc-price {
+  color: var(--c-gold);
+}
+[data-theme="dark"] .pc-day.is-selected {
+  border-color: var(--c-cream);
+}
+[data-theme="dark"] .badge-admin {
+  color: var(--c-sage-light);
+}

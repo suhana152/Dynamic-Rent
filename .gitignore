@@ -2,8 +2,10 @@
 
 .vscode/
 node_modules/
+dist/
 .env
+*.local
 
-backend/uploads/
+CE2/uploads/
 
 .postman/
