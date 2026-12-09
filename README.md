@@ -10,7 +10,7 @@ Prices are computed live by a transparent 6-step pricing engine (demand, lead ti
 
 | What | Link |
 |---|---|
-| **Frontend (React, Vercel)** | `<ADD YOUR VERCEL LINK HERE>` |
+| **Frontend (React, Vercel)** | https://dynamicrent-react.vercel.app |
 | **Backend API (Render)** | https://dynamicrent-api.onrender.com |
 | **API health check** | https://dynamicrent-api.onrender.com/api/health |
 | **Source code (GitHub)** | https://github.com/suhana152/Dynamic-Rent |
